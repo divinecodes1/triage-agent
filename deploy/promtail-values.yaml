@@ -1,0 +1,7 @@
+config:
+  clients: [{ url: http://loki:3100/loki/api/v1/push }]
+  snippets:
+    pipelineStages:
+      - cri: {}
+      - json: { expressions: { level: level, service: service } }
+      - labels: { level: "", service: "" }

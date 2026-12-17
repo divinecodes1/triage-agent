@@ -1,0 +1,198 @@
+# Demo shop: the 5 LogLens demo services + load generator, namespace "shop".
+# Image built from demo/services in https://github.com/divinecodes1/loglens-mcp and loaded with `kind load docker-image perflab/demo-svc:dev`.
+apiVersion: v1
+kind: Namespace
+metadata: { name: shop }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: topology, namespace: shop }
+data:
+  gateway: "orders=http://orders:8000/orders"
+  orders: "inventory=http://inventory:8000/reserve,payments=http://payments:8000/charge"
+  payments: "notifications=http://notifications:8000/notify"
+  inventory: ""
+  notifications: ""
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gateway, namespace: shop, labels: { app: gateway } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: gateway } }
+  template:
+    metadata:
+      labels: { app: gateway, tier: shop }
+    spec:
+      containers:
+        - name: gateway
+          image: perflab/demo-svc:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: SERVICE, value: gateway }
+            - { name: VERSION, value: "1.0.0" }
+            - name: DOWNSTREAM
+              valueFrom: { configMapKeyRef: { name: topology, key: gateway } }
+          ports: [{ name: http, containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 5 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: gateway, namespace: shop, labels: { app: gateway } }
+spec:
+  selector: { app: gateway }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders, namespace: shop, labels: { app: orders } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: orders } }
+  template:
+    metadata:
+      labels: { app: orders, tier: shop }
+    spec:
+      containers:
+        - name: orders
+          image: perflab/demo-svc:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: SERVICE, value: orders }
+            - { name: VERSION, value: "1.0.0" }
+            - name: DOWNSTREAM
+              valueFrom: { configMapKeyRef: { name: topology, key: orders } }
+          ports: [{ name: http, containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 5 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: orders, namespace: shop, labels: { app: orders } }
+spec:
+  selector: { app: orders }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: payments, namespace: shop, labels: { app: payments } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: payments } }
+  template:
+    metadata:
+      labels: { app: payments, tier: shop }
+    spec:
+      containers:
+        - name: payments
+          image: perflab/demo-svc:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: SERVICE, value: payments }
+            - { name: VERSION, value: "1.0.0" }
+            - name: DOWNSTREAM
+              valueFrom: { configMapKeyRef: { name: topology, key: payments } }
+          ports: [{ name: http, containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 5 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: payments, namespace: shop, labels: { app: payments } }
+spec:
+  selector: { app: payments }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: inventory, namespace: shop, labels: { app: inventory } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: inventory } }
+  template:
+    metadata:
+      labels: { app: inventory, tier: shop }
+    spec:
+      containers:
+        - name: inventory
+          image: perflab/demo-svc:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: SERVICE, value: inventory }
+            - { name: VERSION, value: "1.0.0" }
+            - name: DOWNSTREAM
+              valueFrom: { configMapKeyRef: { name: topology, key: inventory } }
+          ports: [{ name: http, containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 5 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: inventory, namespace: shop, labels: { app: inventory } }
+spec:
+  selector: { app: inventory }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: notifications, namespace: shop, labels: { app: notifications } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: notifications } }
+  template:
+    metadata:
+      labels: { app: notifications, tier: shop }
+    spec:
+      containers:
+        - name: notifications
+          image: perflab/demo-svc:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: SERVICE, value: notifications }
+            - { name: VERSION, value: "1.0.0" }
+            - name: DOWNSTREAM
+              valueFrom: { configMapKeyRef: { name: topology, key: notifications } }
+          ports: [{ name: http, containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 5 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: notifications, namespace: shop, labels: { app: notifications } }
+spec:
+  selector: { app: notifications }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: loadgen, namespace: shop }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: loadgen } }
+  template:
+    metadata: { labels: { app: loadgen } }
+    spec:
+      containers:
+        - name: loadgen
+          image: perflab/demo-svc:dev
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/loadgen.py", "http://gateway:8000", "--rps", "25"]
+---
+# kube-prometheus-stack scrapes the services' /metrics through this PodMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: { name: shop, namespace: shop, labels: { release: kps } }
+spec:
+  selector: { matchLabels: { tier: shop } }
+  podMetricsEndpoints: [{ port: http, path: /metrics, interval: 10s }]

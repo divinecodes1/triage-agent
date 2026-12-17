@@ -1,0 +1,512 @@
+experiments:
+- id: exp-001
+  service: notifications
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-002
+  service: payments
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-003
+  service: payments
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-004
+  service: orders
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-005
+  service: payments
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-006
+  service: notifications
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-007
+  service: payments
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-008
+  service: inventory
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-009
+  service: gateway
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-010
+  service: gateway
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-011
+  service: inventory
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-012
+  service: payments
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-013
+  service: orders
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-014
+  service: orders
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-015
+  service: gateway
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-016
+  service: notifications
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-017
+  service: inventory
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-018
+  service: payments
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-019
+  service: notifications
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-020
+  service: inventory
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-021
+  service: notifications
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-022
+  service: notifications
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-023
+  service: notifications
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-024
+  service: orders
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-025
+  service: payments
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-026
+  service: inventory
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-027
+  service: orders
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-028
+  service: gateway
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-029
+  service: inventory
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-030
+  service: inventory
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-031
+  service: payments
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-032
+  service: inventory
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-033
+  service: inventory
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-034
+  service: gateway
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-035
+  service: gateway
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-036
+  service: orders
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-037
+  service: gateway
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-038
+  service: payments
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-039
+  service: orders
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-040
+  service: notifications
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-041
+  service: payments
+  kind: stress-cpu
+  fault: cpu_stress
+  category: cpu_saturation
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-042
+  service: notifications
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-043
+  service: orders
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-044
+  service: orders
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-045
+  service: gateway
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-046
+  service: gateway
+  kind: http-abort
+  fault: http_abort
+  category: http_errors
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-047
+  service: inventory
+  kind: network-delay
+  fault: network_delay
+  category: network
+  params:
+    latency: 2500ms
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-048
+  service: gateway
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-049
+  service: orders
+  kind: app
+  fault: db_pool_exhausted
+  category: resource_exhaustion
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+- id: exp-050
+  service: notifications
+  kind: pod-failure
+  fault: pod_failure
+  category: crash_restart
+  params: {}
+  duration_s: 300
+  observe_s: 180
+  namespace: shop
+  symptom: error-rate / latency alert firing on gateway
+

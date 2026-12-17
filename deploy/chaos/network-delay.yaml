@@ -1,0 +1,10 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: { name: "{{name}}", namespace: "{{namespace}}" }
+spec:
+  action: delay
+  mode: all
+  duration: "{{duration}}"
+  selector: { namespaces: ["{{namespace}}"], labelSelectors: { app: "{{service}}" } }
+  delay: { latency: "{{latency}}", jitter: "100ms", correlation: "50" }
+  direction: to

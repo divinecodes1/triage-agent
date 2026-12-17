@@ -1,0 +1,8 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: StressChaos
+metadata: { name: "{{name}}", namespace: "{{namespace}}" }
+spec:
+  mode: all
+  duration: "{{duration}}"
+  selector: { namespaces: ["{{namespace}}"], labelSelectors: { app: "{{service}}" } }
+  stressors: { cpu: { workers: 2, load: 100 } }
