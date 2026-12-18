@@ -4,8 +4,10 @@ Two implementations, so the eval can compare them:
   heuristic  follow "blame" edges (orders logs "call to payments timed out" -> blame payments) down to the
              deepest erroring service, plus deploy and metric signals; category from keyword rules.
   claude     Claude reads the same evidence list and returns a HypothesisSet (structured output).
-             Evidence ids it cites are validated; invalid ones are dropped and reported.
-TRIAGE_HYPOTHESIZER = claude | heuristic | auto (claude, falling back to heuristic on error).
+  nim        the same prompt sent to an NVIDIA NIM endpoint (Nemotron by default; see nim.py).
+             Evidence ids cited by either LLM are validated; invalid ones are dropped and reported.
+TRIAGE_HYPOTHESIZER = claude | nim | heuristic | auto (the LLM named by TRIAGE_LLM, default claude,
+falling back to heuristic on error).
 """
 
 from __future__ import annotations
@@ -144,6 +146,14 @@ def claude(symptom: str, evidence: list[Evidence], call_graph: dict[str, list[st
     return resp.parsed_output
 
 
+def nim(symptom: str, evidence: list[Evidence], call_graph: dict[str, list[str]]) -> HypothesisSet:
+    from . import nim as nim_backend
+
+    prompt = (f"Symptom: {symptom}\n\nCall graph (caller -> callees):\n{json.dumps(call_graph)}\n\n"
+              f"Evidence:\n{_evidence_text(evidence)}")
+    return nim_backend.chat_structured(SYSTEM, prompt, HypothesisSet, max_tokens=8000)
+
+
 def validate_refs(hs: HypothesisSet, evidence: list[Evidence]) -> list[str]:
     """Drop evidence ids that don't exist; clamp and normalise confidences. Returns the dropped ids."""
     ids = {e.id for e in evidence}
@@ -163,13 +173,18 @@ def validate_refs(hs: HypothesisSet, evidence: list[Evidence]) -> list[str]:
 def hypothesize(symptom: str, evidence: list[Evidence], call_graph: dict[str, list[str]],
                 services: list[str] | None = None) -> tuple[HypothesisSet, str, list[str]]:
     mode = os.getenv("TRIAGE_HYPOTHESIZER", "auto").lower()
-    if mode in ("claude", "auto"):
+    llm = mode if mode in ("claude", "nim") else os.getenv("TRIAGE_LLM", "claude").lower()
+    if mode in ("claude", "nim", "auto"):
         try:
-            hs = claude(symptom, evidence, call_graph)
-            return hs, MODEL, validate_refs(hs, evidence)
+            if llm == "nim":
+                from . import nim as nim_backend
+                hs, name = nim(symptom, evidence, call_graph), f"nim:{nim_backend.model_name()}"
+            else:
+                hs, name = claude(symptom, evidence, call_graph), MODEL
+            return hs, name, validate_refs(hs, evidence)
         except Exception as exc:  # noqa: BLE001
-            if mode == "claude":
+            if mode != "auto":
                 raise
-            log.warning("Claude hypothesizer unavailable (%s: %s); using heuristic", type(exc).__name__, exc)
+            log.warning("%s hypothesizer unavailable (%s: %s); using heuristic", llm, type(exc).__name__, exc)
     hs = heuristic(evidence, services)
     return hs, "heuristic", validate_refs(hs, evidence)

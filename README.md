@@ -10,7 +10,7 @@ writes an RCA report with confidence scores and evidence links. **It cannot open
  intake ──┼─ gather_metrics ─ Prometheus (error ratio, p95, restarts, CPU: incident vs baseline)
           └─ gather_perf ──── FrameScope /regressions
                      │ (fan-in)
-             hypothesize ─── Claude, structured HypothesisSet; evidence ids validated
+             hypothesize ─── Claude or NVIDIA NIM, structured HypothesisSet; evidence ids validated
                      │        (or the heuristic baseline: blame-edge propagation)
           check_known_issues ─ IssueMemory /api/search per hypothesis
                      │
@@ -47,7 +47,9 @@ triage reject  3f2a… --reviewer alice
 
 | env | meaning |
 |---|---|
-| `TRIAGE_HYPOTHESIZER` | `auto` (Claude, falling back to the heuristic), `claude`, or `heuristic` |
+| `TRIAGE_HYPOTHESIZER` | `auto` (the LLM named by `TRIAGE_LLM`, falling back to the heuristic), `claude`, `nim`, or `heuristic` |
+| `TRIAGE_LLM` | LLM used in `auto` mode: `claude` (default) or `nim` |
+| `NVIDIA_API_KEY`, `NIM_BASE_URL`, `NIM_MODEL` | NVIDIA NIM backend: hosted at build.nvidia.com by default, or a self-hosted NIM (`NIM_BASE_URL=http://localhost:8000/v1`). Default model `nvidia/llama-3.3-nemotron-super-49b-v1.5` |
 | `TRIAGE_MODEL` | default `claude-opus-5-5` (effort `high`, server-side refusal fallback on) |
 | `TRIAGE_TICKETS` | `dryrun` (writes `tickets/*.md`), `github` (`GITHUB_REPO`, `GITHUB_TOKEN`) or `jira` (`JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_PROJECT`) |
 | `TRIAGE_CALL_GRAPH` | YAML caller → callees (defaults to the demo shop) |
@@ -96,6 +98,7 @@ cases, because the victim service logs nothing about itself.
 |---|---|---|---|---|
 | heuristic | not run yet | | | |
 | Claude (`claude-opus-5-5`) | not run yet | | | |
+| NVIDIA NIM (Nemotron) | not run yet | | | |
 
 ## Design decisions
 
