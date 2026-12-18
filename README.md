@@ -92,7 +92,7 @@ it says little about real accuracy. The real number has to come from the 50 chao
 **have not been run yet** (this machine has no Docker). Network delay and CPU stress are the hard
 cases, because the victim service logs nothing about itself.
 
-| chaos run (fill in) | top-1 | top-3 | category | conf. right / wrong |
+| chaos runs (50 planned, Chaos Mesh) | top-1 | top-3 | category | conf. right / wrong |
 |---|---|---|---|---|
-| heuristic | _…/50_ | | | |
-| Claude (`claude-opus-5-5`) | _…/50_ | | | |
+| heuristic | not run yet | | | |
+| Claude (`claude-opus-5-5`) | not run yet | | | |
