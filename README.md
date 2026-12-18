@@ -96,3 +96,7 @@ cases, because the victim service logs nothing about itself.
 |---|---|---|---|---|
 | heuristic | not run yet | | | |
 | Claude (`claude-opus-5-5`) | not run yet | | | |
+
+## Design decisions
+
+The key design decisions, with their context and trade-offs, are recorded as [architecture decision records](docs/adr/).
